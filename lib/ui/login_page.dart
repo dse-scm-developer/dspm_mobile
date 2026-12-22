@@ -52,6 +52,7 @@ class _LoginPageState extends State<LoginPage> {
             companyList: data["companyList"] ?? [],
             buList: data["buList"] ?? [],
           );
+          SessionDio.markLoggedIn();
 
           if (!mounted) return;
           Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const HomePage()));

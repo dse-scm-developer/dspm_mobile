@@ -1,5 +1,6 @@
 import 'package:dspm_mobile/ui/vacation_apply_page.dart';
 import 'package:flutter/material.dart';
+import '../../core/network/session_dio.dart';
 import '../../core/storage/app_session.dart';
 import 'vacation_page.dart';
 import 'work_log_page.dart';
@@ -39,6 +40,7 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _logout() async {
     await AppSession.clear();
+    await SessionDio.clearCookies(); // 저장된 서버 세션 쿠키도 삭제
 
     if (!mounted) return;
 

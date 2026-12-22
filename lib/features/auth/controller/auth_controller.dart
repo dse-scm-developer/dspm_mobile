@@ -1,4 +1,5 @@
 import '../service/auth_service.dart';
+import '../../../core/network/session_dio.dart';
 import '../../../core/storage/app_session.dart';
 
 class AuthController {
@@ -38,6 +39,8 @@ class AuthController {
       companyList: res.data["companyList"] ?? [],
       buList: res.data["buList"] ?? [],
     );
+
+    SessionDio.markLoggedIn();
 
     // ✅ 성공
     return;
